@@ -45,13 +45,13 @@ const ProductSchema = new mongoose.Schema<IProduct>({
   },
 });
 
-export const enum PaymentMethod {
-  Card = 'card',
-  Online = 'online'
-}
+export const PaymentMethod = {
+  Card: 'card',
+  Online: 'online',
+} as const;
 
 export interface Order {
-  payment: PaymentMethod,
+  payment: typeof PaymentMethod,
   email: string,
   phone: string,
   address: string,
